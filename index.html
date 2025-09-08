@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>대나무정원 | 대나무 화분 · 조경 시공</title>
+
+    <!-- Tailwind (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- React 18 + ReactDOM (UMD) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Babel Standalone to allow JSX in the browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <meta name="description" content="대나무 화분과 플랜터, 공원·카페 조경 시공. 전화/카카오톡으로 빠른 상담!" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎋</text></svg>">
+  </head>
+  <body class="bg-neutral-50 text-neutral-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      // -------- CONFIG: 여기를 바꾸면 바로 반영됩니다 --------
+      const CONFIG = {
+        brand: "대나무정원",
+        phone: "010-1234-5678",
+        kakaoChannelId: "_yourChannelId", // 예: pf.kakao.com/_yourChannelId/chat
+        naverTalkUrl: "https://talk.naver.com/yourId",
+        addressShort: "전남 순천·여수·광양 시공",
+        heroImage:
+          "https://images.unsplash.com/photo-1548345680-f5475ea5df84?q=80&w=1887&auto=format&fit=crop",
+        primary: "#0ea5e9",
+        accent: "#10b981",
+      };
+
+      const products = [
+        {
+          name: "대나무 화분 S",
+          priceHint: "소형·실내용",
+          img:
+            "https://images.unsplash.com/photo-1593698054529-3123b0f5f149?q=80&w=1887&auto=format&fit=crop",
+          bullets: ["지름 20cm", "친환경 내수 코팅", "맞춤 문구 각인"],
+        },
+        {
+          name: "대나무 화분 M",
+          priceHint: "베란다·카페",
+          img:
+            "https://images.unsplash.com/photo-1600490036275-35f5b5ec9baa?q=80&w=1974&auto=format&fit=crop",
+          bullets: ["지름 30cm", "배수층 포함", "방충·방수 처리"],
+        },
+        {
+          name: "대나무 플랜터 L",
+          priceHint: "테라스·실외",
+          img:
+            "https://images.unsplash.com/photo-1556228720-1940fc95709d?q=80&w=1974&auto=format&fit=crop",
+          bullets: ["지름 45cm", "방부·내후성", "대량 납품 가능"],
+        },
+      ];
+
+      const services = [
+        { title: "공원/캠핑장 조경", desc: "대나무 울타리, 산책로, 포토존 시공", icon: "🌿" },
+        { title: "상가/카페 리뉴얼", desc: "외부 파사드·테라스 연출", icon: "🏡" },
+        { title: "행사·축제 연출", desc: "포토부스·임시 구조물", icon: "🎪" },
+      ];
+
+      function PhoneLink({ className = "" }) {
+        return (
+          <a
+            href={"tel:" + CONFIG.phone.replace(/[^0-9]/g, "")}
+            className={"inline-flex items-center justify-center rounded-2xl px-5 py-3 text-white font-semibold shadow-lg active:scale-95 transition " + className}
+            style={{ background: CONFIG.primary }}
+          >
+            📞 전화하기
+          </a>
+        );
+      }
+
+      function KakaoLink({ className = "" }) {
+        const url = "https://pf.kakao.com/" + CONFIG.kakaoChannelId + "/chat";
+        return (
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className={"inline-flex items-center justify-center rounded-2xl px-5 py-3 bg-yellow-400 font-semibold shadow-lg active:scale-95 transition " + className}
+          >
+            💬 카카오톡 상담
+          </a>
+        );
+      }
+
+      function App() {
+        React.useEffect(() => {
+          // 구조화 데이터(SEO)
+          const ld = {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            name: CONFIG.brand,
+            telephone: CONFIG.phone,
+            areaServed: CONFIG.addressShort,
+            sameAs: [
+              "https://pf.kakao.com/" + CONFIG.kakaoChannelId,
+              CONFIG.naverTalkUrl,
+            ],
+          };
+          const script = document.createElement("script");
+          script.type = "application/ld+json";
+          script.textContent = JSON.stringify(ld);
+          document.head.appendChild(script);
+          return () => document.head.removeChild(script);
+        }, []);
+
+        return (
+          <div className="min-h-screen">
+            {/* 헤더 */}
+            <header className="sticky top-0 z-40 backdrop-blur bg-white/80 border-b border-neutral-200">
+              <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-9 h-9 rounded-xl" style={{ background: CONFIG.accent }} />
+                  <div className="font-bold text-lg">{CONFIG.brand}</div>
+                </div>
+                <div className="hidden sm:flex items-center gap-2 text-sm">
+                  <span className="text-neutral-600">{CONFIG.addressShort}</span>
+                  <span className="text-neutral-400">•</span>
+                  <a href={"tel:" + CONFIG.phone} className="font-semibold">
+                    {CONFIG.phone}
+                  </a>
+                </div>
+              </div>
+            </header>
+
+            {/* 히어로 */}
+            <section className="relative">
+              <img
+                src={CONFIG.heroImage}
+                alt="대나무 조경"
+                className="h-[46vh] w-full object-cover object-center sm:h-[56vh]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent" />
+              <div className="absolute inset-0 flex items-end">
+                <div className="max-w-5xl mx-auto w-full px-4 pb-6">
+                  <h1 className="text-white text-2xl sm:text-4xl font-extrabold leading-tight">
+                    대나무로 만드는 자연 친화 공간
+                  </h1>
+                  <p className="text-white/90 mt-2 sm:text-lg">
+                    화분·플랜터부터 공원·카페 조경 시공까지 원스톱.
+                  </p>
+                  <div className="mt-4 flex gap-2">
+                    <KakaoLink />
+                    <PhoneLink />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 신뢰 포인트 */}
+            <section className="max-w-5xl mx-auto px-4 py-8 sm:py-10">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                {["국산 대나무", "방부·방충", "맞춤 제작", "현장 시공"].map((t, i) => (
+                  <div key={i} className="rounded-2xl bg-white border border-neutral-200 p-3 sm:p-4 text-center shadow-sm">
+                    <div className="text-lg font-bold">{t}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 제품 섹션 */}
+            <section className="max-w-5xl mx-auto px-4 py-4 sm:py-6">
+              <h2 className="text-xl sm:text-2xl font-extrabold">대표 제품</h2>
+              <p className="text-neutral-600 mt-1">사이즈/수량 맞춤 견적 문의</p>
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {products.map((p) => (
+                  <div key={p.name} className="rounded-2xl overflow-hidden bg-white border border-neutral-200 shadow-sm flex flex-col">
+                    <img src={p.img} alt={p.name} className="h-40 w-full object-cover" />
+                    <div className="p-4 flex-1 flex flex-col">
+                      <div className="font-bold text-lg">{p.name}</div>
+                      <div className="text-sm text-neutral-500">{p.priceHint}</div>
+                      <ul className="mt-3 space-y-1 text-sm text-neutral-700">
+                        {p.bullets.map((b) => (
+                          <li key={b} className="flex items-start gap-2">
+                            <span>•</span>
+                            <span>{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="mt-4 flex gap-2">
+                        <KakaoLink className="flex-1 text-center" />
+                        <PhoneLink className="flex-1 text-center" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 서비스 섹션 */}
+            <section className="max-w-5xl mx-auto px-4 py-6 sm:py-10">
+              <h2 className="text-xl sm:text-2xl font-extrabold">조경·시공 서비스</h2>
+              <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {services.map((s) => (
+                  <div key={s.title} className="rounded-2xl bg-white border border-neutral-200 p-5 shadow-sm">
+                    <div className="text-3xl">{s.icon}</div>
+                    <div className="mt-2 font-bold">{s.title}</div>
+                    <div className="text-neutral-600 text-sm">{s.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* 포트폴리오 갤러리 */}
+            <section className="max-w-5xl mx-auto px-4 py-6">
+              <h2 className="text-xl sm:text-2xl font-extrabold">시공 사례</h2>
+              <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {[1,2,3,4,5,6,7,8].map((i) => (
+                  <img
+                    key={i}
+                    alt={"시공 사례 " + i}
+                    className="h-28 sm:h-32 w-full object-cover rounded-2xl border border-neutral-200"
+                    src={"https://picsum.photos/seed/bamboo-" + i + "/600/400"}
+                  />
+                ))}
+              </div>
+            </section>
+
+            {/* 진행 절차 */}
+            <section className="max-w-5xl mx-auto px-4 py-6">
+              <h2 className="text-xl sm:text-2xl font-extrabold">진행 절차</h2>
+              <ol className="mt-3 space-y-2 text-sm text-neutral-800">
+                <li>1) 상담 요청: 카카오/전화로 위치·사진·원하는 분위기 공유</li>
+                <li>2) 현장 방문/화상: 실측 및 자재·식재 구성 제안</li>
+                <li>3) 견적 확정: 일정·A/S·유지관리 포함 안내</li>
+                <li>4) 제작·시공: 안전·방수·배수 기준 준수</li>
+                <li>5) 인도 및 관리 가이드 제공</li>
+              </ol>
+            </section>
+
+            {/* 후기 */}
+            <section className="max-w-5xl mx-auto px-4 pb-4">
+              <div className="rounded-2xl bg-white border border-neutral-200 p-5 shadow-sm">
+                <div className="font-bold">고객 한마디</div>
+                <p className="text-sm text-neutral-700 mt-2">
+                  “카페 테라스가 대나무 플랜터로 확 살아났어요. 관리 방법도 친절히 알려주셔서 초보도 걱정 없었습니다.”
+                </p>
+              </div>
+            </section>
+
+            {/* CTA */}
+            <section className="max-w-5xl mx-auto px-4 pb-24">
+              <div className="rounded-3xl p-6 sm:p-8 text-white shadow-xl" style={{ background: CONFIG.primary }}>
+                <h3 className="text-2xl font-extrabold">지금 바로 상담 받아보세요</h3>
+                <p className="text-white/90 mt-1">
+                  {CONFIG.addressShort} · 맞춤 제작/시공 · 빠른 견적
+                </p>
+                <div className="mt-4 flex gap-2 flex-col sm:flex-row">
+                  <KakaoLink className="w-full" />
+                  <PhoneLink className="w-full bg-white !text-neutral-900" />
+                </div>
+              </div>
+            </section>
+
+            {/* 푸터 */}
+            <footer className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur border-t border-neutral-200">
+              <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+                <div className="text-sm font-semibold">{CONFIG.brand}</div>
+                <div className="flex items-center gap-2 text-sm">
+                  <a href={"tel:" + CONFIG.phone} className="underline">{CONFIG.phone}</a>
+                  <span className="text-neutral-400">|</span>
+                  <a
+                    href={"https://pf.kakao.com/" + CONFIG.kakaoChannelId + "/chat"}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline"
+                  >
+                    카카오톡 상담
+                  </a>
+                </div>
+              </div>
+            </footer>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
